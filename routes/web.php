@@ -12,7 +12,11 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $pendaftar = null;
+    if (auth()->check() && auth()->user()->role === 'admin') {
+        $pendaftar = \App\Models\Pendaftar::with('lowongan')->orderByDesc('created_at')->get();
+    }
+    return view('dashboard', compact('pendaftar'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -25,6 +29,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('lowongan', LowonganController::class);
     Route::resource('pendaftaran', PendaftaranController::class)->only(['index', 'update', 'destroy']);
     Route::get('laporan', [LaporanController::class, 'index']);
+    // Approval routes for admin
+    Route::get('approval', [\App\Http\Controllers\ApprovalController::class, 'index'])->name('approval.index');
+    Route::patch('approval/{id}/accept', [\App\Http\Controllers\ApprovalController::class, 'accept'])->name('approval.accept');
+    Route::patch('approval/{id}/reject', [\App\Http\Controllers\ApprovalController::class, 'reject'])->name('approval.reject');
 });
 
 Route::middleware(['auth', 'role:guest'])->group(function () {

@@ -10,4 +10,9 @@ class Pendaftar extends Model
     protected $fillable = [
         'id_lowongan', 'name', 'gender', 'dob', 'address', 'no_telp', 'university', 'major', 'ipk', 'status', 'path_cv', 'created_at', 'updated_at'
     ];
+
+    public function lowongan()
+    {
+        return $this->belongsTo(Lowongan::class, 'id_lowongan');
+    }
 }
