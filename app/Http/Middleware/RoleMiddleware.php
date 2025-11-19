@@ -10,7 +10,7 @@ class RoleMiddleware
 {
     public function handle($request, Closure $next, ...$roles)
     {
-        \Log::info('Role check:', [
+        \Log::info('RoleMiddleware check', [
             'user_role' => $request->user()->role,
             'allowed_roles' => $roles
         ]);

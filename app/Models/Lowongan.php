@@ -10,4 +10,6 @@ class Lowongan extends Model
     {
         return $this->belongsTo(Departemen::class, 'dept_id');
     }
+
+    protected $table = 'lowongan';
 }

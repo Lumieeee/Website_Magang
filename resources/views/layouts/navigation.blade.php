@@ -20,6 +20,11 @@
                             {{ __('Master Lowongan') }}
                         </x-nav-link>
                     @endif
+                    @if(auth()->user() && auth()->user()->role === 'guest')
+                        <x-nav-link :href="route('pendaftaran.create')" :active="request()->routeIs('pendaftaran.create')">
+                            {{ __('Pendaftaran Magang') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -78,6 +83,11 @@
             @if(auth()->user() && auth()->user()->role === 'admin')
                 <x-responsive-nav-link :href="route('lowongan.index')" :active="request()->routeIs('lowongan.*')">
                     {{ __('Master Lowongan') }}
+                </x-responsive-nav-link>
+            @endif
+            @if(auth()->user() && auth()->user()->role === 'guest')
+                <x-responsive-nav-link :href="route('pendaftaran.create')" :active="request()->routeIs('pendaftaran.create')">
+                    {{ __('Pendaftaran Magang') }}
                 </x-responsive-nav-link>
             @endif
         </div>

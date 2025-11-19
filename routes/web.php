@@ -21,15 +21,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
+Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('lowongan', LowonganController::class);
     Route::resource('pendaftaran', PendaftaranController::class)->only(['index', 'update', 'destroy']);
     Route::get('laporan', [LaporanController::class, 'index']);
 });
 
 Route::middleware(['auth', 'role:guest'])->group(function () {
-    Route::get('lowongan', [LowonganController::class, 'index'])->name('lowongan.index');
-    Route::post('pendaftaran', [PendaftaranController::class, 'store']);
+    Route::get('pendaftaran/create', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
+    Route::post('pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
 });
 
 require __DIR__.'/auth.php';
